@@ -177,6 +177,11 @@ namespace RTLTMPro
             if (string.IsNullOrEmpty(input))
                 return input;
 
+            // TMP turns a typed "\n" (backslash + n) into a line break while it parses the text. Right-to-left text is
+            // reversed before that, so the pair would arrive as "n\" and show as it is. Convert it before reversing.
+            if (parseCtrlCharacters && input.IndexOf('\\') >= 0)
+                input = input.Replace("\\r\\n", "\n").Replace("\\n", "\n").Replace("\\r", string.Empty);
+
             finalText.Clear();
             RTLSupport.FixRTL(input, finalText, aramaicScript, fixTags, true, checkSupportCharCallback ??= CheckSupportChar, true);
             finalText.Reverse();

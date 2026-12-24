@@ -1,7 +1,9 @@
 {
     "name": "RTLTMPro-Tests",
     "references": [
-        "RTLTMPro"
+        "RTLTMPro",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
     ],
     "optionalUnityReferences": [
         "TestAssemblies"
