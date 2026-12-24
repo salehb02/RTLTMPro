@@ -145,7 +145,8 @@ namespace RTLTMPro
             textAreaRectTransform.offsetMax = new Vector2(-10, -7);
 
 
-            RTLTextMeshPro text = childText.AddComponent<RTLTextMeshPro>();
+            // Not an RTLTextMeshPro: the input field needs the text as typed, RTLInputField joins the shown letters.
+            TextMeshProUGUI text = childText.AddComponent<TextMeshProUGUI>();
             text.text = "";
 #if UNITY_6000_0_OR_NEWER
             text.textWrappingMode = TMPro.TextWrappingModes.Normal;
@@ -201,6 +202,7 @@ namespace RTLTMPro
             inputField.textComponent = text;
             inputField.placeholder = placeholder;
             inputField.fontAsset = text.font;
+            root.AddComponent<RTLInputField>();
 
             return root;
         }

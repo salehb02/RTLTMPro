@@ -11,6 +11,7 @@
 > - Made RTL text shaping 5–10× faster. `RTLTextMeshPro` no longer re-shapes its text when only an unrelated property, such as color, changes. See [Performance](#performance).
 > - Fixed a crash when the fixed text grew past 2,048 characters.
 > - Fixed characters above U+FFFF, such as CJK Extension B ideographs, being shaped as Arabic letters.
+> - Added `RTLInputField`, which makes right-to-left text typed into a `TMP_InputField` readable. Input fields made with **RTLTMP** in the UI menu have it. For an existing one, add the component next to the `TMP_InputField` and use a normal `TextMeshProUGUI` as its text component.
 >
 > ## Performance
 >
